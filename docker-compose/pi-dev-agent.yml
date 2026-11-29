@@ -1,4 +1,4 @@
-name: pi-dev-agent
+name: moody-ai
 
 services:
   pi-dev-agent-proxy:
@@ -129,6 +129,7 @@ services:
       WEKAN_TOKEN: ${WEKAN_TOKEN:-}
       WEKAN_USERNAME: ${WEKAN_USERNAME:-}
       WEKAN_PASSWORD: ${WEKAN_PASSWORD:-}
+      COPILOT_GITHUB_TOKEN: ${COPILOT_GITHUB_TOKEN:-}
       HTTP_PROXY: http://172.31.0.2:3128
       HTTPS_PROXY: http://172.31.0.2:3128
       # .dev.jac.dot is deliberately NOT in NO_PROXY: WeKan must go through squid
