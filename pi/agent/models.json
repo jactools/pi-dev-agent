@@ -128,7 +128,7 @@
         },
         {
           "id": "Qwen3.8-27B-UD-Q6_K.gguf",
-          "contextWindow": 262144,
+          "contextWindow": 210000,
           "reasoning": true,
           "cost": {
             "input": 0.75,
@@ -155,7 +155,7 @@
         },
         {
           "id": "gpt-oss-20b-Q4_K_M.gguf",
-          "contextWindow": 131072,
+          "contextWindow": 100000,
           "reasoning": true,
           "cost": {
             "input": 0.75,
@@ -216,7 +216,8 @@
       "models": [
         {
           "id": "Qwen3.8-27B-UD-Q6_K_M.gguf",
-          "contextWindow": 200000,
+          "contextWindow": 210000,
+          "maxTokens": 32768,
           "reasoning": true,
           "cost": {
             "input": 0.75,

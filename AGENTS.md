@@ -80,6 +80,13 @@ Agents are **FORBIDDEN** to commit secrets, certificates, CA bundles, passwords,
 - All paths are relative to the repository root
 - Source environment from `.env.<env>.local` (sourced by build scripts)
 
+### Environment Files & Profiles (`--local` / `--corporate`)
+Scripts that take `--env dev|test` select their configuration file by profile:
+- `--local` → `.env.<env>.local` (e.g. `.env.dev.local`, `.env.test.local`)
+- `--corporate` → `.env.dev.corporate.local` (dev only)
+
+The selected env file is the single source of truth for build/deploy inputs. Scripts must not apply silent defaults or fallbacks: a missing env file or an unset required value is a hard error that names the file to fix. Env files are machine-local and gitignored (`.env.*.local`).
+
 ### Dependencies — Never copy `node_modules` across platforms
 - `node_modules/` is **platform-specific** (native optional deps such as `@esbuild/*` and `@rollup/rollup-*`) and must never be copied, synced, or baked between machines or into images/volumes. Always regenerate it on the target platform with `npm ci` so it stays reproducible from `package-lock.json`.
 - A mismatched `node_modules` fails deep inside vite/vitest with cryptic "installed for another platform" errors. The guardrail in `scripts/check-native-deps.mjs` (wired into `pretest`, `predev`, and `prebuild`) detects this and fails fast — if it fires, run `rm -rf node_modules && npm ci` on the target machine.
