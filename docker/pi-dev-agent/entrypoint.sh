@@ -377,6 +377,29 @@ install_corporate_ca() {
 	fi
 }
 
+install_platform_dev_ca() {
+	local source_cert="${gitrepos_dir}/platform-foundation/certs/dev/platform-dev-rootCA.pem"
+	local target="/usr/local/share/ca-certificates/platform-dev-rootCA.crt"
+
+	if [[ ! -f "$source_cert" ]]; then
+		echo "WARNING: platform-dev root CA not found at $source_cert" >&2
+		return 0
+	fi
+	if ! grep -q -- '-----BEGIN CERTIFICATE-----' "$source_cert"; then
+		echo "ERROR: platform-dev root CA must be PEM encoded: $source_cert" >&2
+		return 1
+	fi
+
+	if ! mkdir -p "$(dirname "$target")" || ! cp "$source_cert" "$target"; then
+		echo "ERROR: Failed to copy the platform-dev root CA into the system trust store" >&2
+		return 1
+	fi
+	if ! update-ca-certificates; then
+		echo "ERROR: Failed to add the platform-dev root CA to the system trust store" >&2
+		return 1
+	fi
+}
+
 # ============================================================================
 # Moody-AI bundle (see Dockerfile.pi-dev-agent): prompts + subagent rules are
 # seeded into the agent dir on EVERY start — the submodule-pinned copy in the
@@ -723,6 +746,7 @@ EOF
 fi
 
 install_corporate_ca
+install_platform_dev_ca
 copy_runtime_npmrc
 install_gitrepos_requirements
 sync_repo_node_modules
