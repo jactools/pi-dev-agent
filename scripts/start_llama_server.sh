@@ -1,26 +1,13 @@
 #!/usr/bin/env bash
-# DEPRECATED: This script has been replaced by two dedicated launchers:
-#
-#   scripts/start_main_server.sh [profile]  — main coding server (port 1234)
-#   scripts/start_vision_server.sh [profile] — Qwen3-VL image-to-text server (port 8083)
-#
-# Both log to /var/log/pi-dev-agent/ and run as background processes.
 set -euo pipefail
 
-echo "ERROR: start_llama_server.sh is deprecated. Use start_main_server.sh or start_vision_server.sh instead." >&2
-exit 1
-
-# Usage patterns:
+# Optional usage pattern:
 #   source scripts/llama-server.profile.large-context.env && scripts/start_llama_server.sh
-#   source scripts/llama-server.profile.qwen3-vl.env && scripts/start_llama_server.sh  # image-to-text
+#   source scripts/llama-server.profile.q8-coding.env && scripts/start_llama_server.sh
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-LLAMA_PROFILE_FILE="${LLAMA_PROFILE_FILE:-}"
-
-if [[ -z "$LLAMA_PROFILE_FILE" ]]; then
-  LLAMA_PROFILE_FILE="$SCRIPT_DIR/llama-server.profile.large-context.env"
-fi
+LLAMA_PROFILE_FILE="$SCRIPT_DIR/llama-server.profile.qwen4.env"
 
 if [[ ! -f "$LLAMA_PROFILE_FILE" ]]; then
   echo "Preset file not found: $LLAMA_PROFILE_FILE" >&2
@@ -31,27 +18,7 @@ fi
 echo "Using $LLAMA_PROFILE_FILE"
 source "$LLAMA_PROFILE_FILE"
 
-echo "Using LLAMA_CPP_ROOT: $LLAMA_CPP_ROOT"
 LLAMA_SERVER_BIN="${LLAMA_CPP_ROOT}/build/bin/llama-server"
-
-if [[ -z "$LLAMA_CPP_ROOT" || ! -x "$LLAMA_SERVER_BIN" ]]; then
-  echo "llama-server binary not found: $LLAMA_SERVER_BIN" >&2
-  echo "Set LLAMA_CPP_ROOT or LLAMA_SERVER_BIN to a valid compiled llama.cpp location." >&2
-  exit 1
-fi
-echo "llama-server binary found"
-
-if [[ ! -f "$LLAMA_MODEL_PATH" ]]; then
-  echo "Model file not found: $LLAMA_MODEL_PATH" >&2
-  exit 1
-fi
-echo "model found"
-
-if [[ ! -f "$LLAMA_CHAT_TEMPLATE" ]]; then
-  echo "Chat template not found: $LLAMA_CHAT_TEMPLATE" >&2
-  exit 1
-fi
-echo "chat template found"
 
 ROCM_ROOT="${ROCM_ROOT:-}"
 if [[ -z "$ROCM_ROOT" ]]; then
@@ -70,45 +37,33 @@ fi
 
 export LD_LIBRARY_PATH="$(IFS=:; echo "${library_paths[*]}")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
+# UD-Q4_K_M
+#  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
 args=(
-  --load-mode "$LLAMA_LOAD_MODE"
-  --port "$LLAMA_PORT"
+  --load-mode mmap
+  -ot per_layer_token_embd=CPU
+  --lazy-mode on
+  --port 1234
   --jinja
-  --flash-attn "$LLAMA_FLASH_ATTN"
-  --cache-type-k "$LLAMA_CACHE_TYPE_K"
-  --cache-type-v "$LLAMA_CACHE_TYPE_V"
-  --parallel "$LLAMA_PARALLEL"
-  -t "$LLAMA_THREADS"
-  -c "$LLAMA_CONTEXT"
-  -b "$LLAMA_BATCH"
-  -ub "$LLAMA_UBATCH"
-  --chat-template-file "$LLAMA_CHAT_TEMPLATE"
-  -lv "$LLAMA_LOG_LEVEL"
-  -ngl "$LLAMA_GPU_LAYERS"
-  --temp "$LLAMA_TEMP"
-  --top-p "$LLAMA_TOP_P"
-  --top-k "$LLAMA_TOP_K"
-  --min-p "$LLAMA_MIN_P"
-  --presence-penalty "$LLAMA_PRESENCE_PENALTY"
-  --repeat-penalty "$LLAMA_REPEAT_PENALTY"
-  --spec-type "$LLAMA_SPEC_TYPE"
-  -m "$LLAMA_MODEL_PATH"
+  --flash-attn on
+  --cache-type-k q8_0
+  --cache-type-v q8_0
+  --parallel 1
+  -t 4
+  -c 100000
+  -b 2048
+  -ub 1024
+  -lv 4
+  -ngl 99
+  --temp 1.0
+  --top-p 0.95
+  --top-k 20
+  --min-p 0.0
+  --spec-type draft-mtp
+  --spec-draft-n-max 2
+  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+  --no-reasoning-preserve
 )
-#  --spec-draft-n-max 4
-
-# Optional multimodal projector (enables image-to-text for vision models)
-LLAMA_MM_PROJ="${LLAMA_MM_PROJ:-}"
-if [[ -n "$LLAMA_MM_PROJ" ]]; then
-  if [[ ! -f "$LLAMA_MM_PROJ" ]]; then
-    echo "Multimodal projector not found: $LLAMA_MM_PROJ" >&2
-    exit 1
-  fi
-  args+=(--mmproj "$LLAMA_MM_PROJ")
-fi
-
-if [[ "$LLAMA_REASONING_PRESERVE" != "0" ]]; then
-  args+=(--reasoning-preserve)
-fi
 
 echo "Starting server..."
 echo "exec $LLAMA_SERVER_BIN ${args[@]} $@"

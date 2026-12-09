@@ -5,7 +5,7 @@
         "gpt-6-luna": {
           "contextWindow": 200000
         },
-        "gpt-6-sol": {
+        "gpt-6.1-sol": {
           "contextWindow": 200000
         }
       }
@@ -43,8 +43,8 @@
           ]
         },
         {
-          "id": "gpt-oss-20b-Q6_K.gguf",
-          "contextWindow": 131072,
+          "id": "Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+          "contextWindow": 100000,
           "reasoning": true,
           "cost": {
             "input": 0.75,
@@ -68,7 +68,7 @@
           "input": [
             "text"
           ]
-        }
+        },
       ]
     },
     "local-llm": {
@@ -105,61 +105,7 @@
           ]
         },
         {
-          "id": "Qwen3.8-27B-Q8_0.gguf",
-          "contextWindow": 120000,
-          "reasoning": true,
-          "cost": {
-            "input": 0.75,
-            "output": 0,
-            "cacheRead": 0.075,
-            "cacheWrite": 4.5
-          },
-          "compat": {
-            "thinkingFormat": "chat-template",
-            "chatTemplateKwargs": {
-              "$var": "thinking.enabled"
-            }
-          },
-          "thinkingLevelMap": {
-            "minimal": "low",
-            "low": "low",
-            "medium": "medium",
-            "high": "xhigh",
-            "xhigh": "xhigh"
-          },
-          "input": [
-            "text"
-          ]
-        },
-        {
-          "id": "Qwen3.8-27B-UD-Q6_K_L.gguf",
-          "contextWindow": 160000,
-          "reasoning": true,
-          "cost": {
-            "input": 0.75,
-            "output": 0,
-            "cacheRead": 0.075,
-            "cacheWrite": 4.5
-          },
-          "compat": {
-            "thinkingFormat": "chat-template",
-            "chatTemplateKwargs": {
-              "$var": "thinking.enabled"
-            }
-          },
-          "thinkingLevelMap": {
-            "minimal": "low",
-            "low": "low",
-            "medium": "medium",
-            "high": "xhigh",
-            "xhigh": "xhigh"
-          },
-          "input": [
-            "text"
-          ]
-        },
-        {
-          "id": "Qwen3.8-27B-UD-Q6_K_XL.gguf",
+          "id": "Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
           "contextWindow": 160000,
           "reasoning": true,
           "cost": {
