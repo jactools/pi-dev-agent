@@ -12,6 +12,7 @@ docker/pi-dev-agent/repo-deps/
 # Local runtime env files (keep the .example templates tracked)
 .env.*.local
 .env.*.corporate
+.env.radiance
 .env.dev
 .env.test
 .env.prod

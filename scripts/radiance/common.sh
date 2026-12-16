@@ -4,6 +4,13 @@ set -euo pipefail
 umask 077
 RAD_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 RAD_LOG_DIR="$RAD_ROOT/logs/radiance"
+RAD_ENV_FILE="$RAD_ROOT/.env.radiance"
+if [ -f "$RAD_ENV_FILE" ]; then
+  set -a
+  # shellcheck source=/dev/null
+  . "$RAD_ENV_FILE"
+  set +a
+fi
 rad_die() {
   printf '%s\n' "$*" >&2
   if [ -n "${RAD_LOG:-}" ]; then
