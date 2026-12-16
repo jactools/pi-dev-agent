@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
+rad_log t03-measure
+rad_endpoint
+: "${RAD_MODEL_ID:?Set RAD_MODEL_ID to the exact endpoint model ID}"
+export RADIANCE_BASE_URL RAD_MODEL_ID
+# Public/synthetic fixture only: bodies are never printed or saved by this script.
+python3 - "${1:-smoke}" <<'PY'
+import json, os, statistics, sys, time, urllib.request
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+opener = urllib.request.build_opener(NoRedirect)
+base = os.environ['RADIANCE_BASE_URL']
+model = os.environ['RAD_MODEL_ID']
+headers = {'Content-Type': 'application/json'}
+if os.getenv('RADIANCE_API_KEY'):
+    headers['Authorization'] = 'Bearer ' + os.environ['RADIANCE_API_KEY']
+
+
+def request(path, data=None):
+    payload = json.dumps(data).encode() if data is not None else None
+    return opener.open(urllib.request.Request(base + path, data=payload, headers=headers), timeout=120)
+
+
+def measure(prompt, limit, stream):
+    body = {'model': model, 'messages': [{'role': 'user', 'content': prompt}],
+            'max_tokens': limit, 'temperature': 0, 'stream': stream}
+    if stream:
+        body['stream_options'] = {'include_usage': True}
+    start = time.monotonic()
+    first = None
+    usage = None
+    done = False
+    with request('/chat/completions', body) as response:
+        if not stream:
+            if not json.load(response)['choices'][0]['message'].get('content'):
+                raise ValueError('Empty completion')
+            return
+        for line in response:
+            if not line.startswith(b'data:'):
+                continue
+            value = line[5:].strip()
+            if value == b'[DONE]':
+                done = True
+                break
+            event = json.loads(value)
+            usage = event.get('usage') or usage
+            if first is None and any(choice.get('delta', {}).get('content') for choice in event.get('choices', [])):
+                first = time.monotonic()
+    end = time.monotonic()
+    if first is None or not done:
+        raise ValueError('Missing streamed content or completion marker')
+    count = usage.get('completion_tokens') if usage else None
+    return {'ttft_s': first-start, 'total_s': end-start,
+            'prompt_tokens': usage.get('prompt_tokens') if usage else None,
+            'completion_tokens': count,
+            'approx_decode_tok_s': (count-1)/(end-first) if count and count > 1 and end > first else None}
+
+
+try:
+    mode = sys.argv[1]
+    if mode not in ('smoke', 'bench'):
+        raise ValueError('Expected smoke or bench')
+    with request('/models') as response:
+        if model not in {row['id'] for row in json.load(response)['data']}:
+            raise ValueError('Model not listed by server')
+    short = 'Explain three straightforward practices for writing maintainable Python, with examples.'
+    if mode == 'smoke':
+        measure(short, 64, False)
+        print(json.dumps(measure(short, 64, True)))
+    else:
+        for label, size in [('short', 0), ('long', 1200)]:
+            rows = []
+            for rep in range(3):
+                # Vary the first line to limit reuse of a long cached prefix.
+                prompt = f'Fixture run {rep}.\n' + ''.join(
+                    f'Entry {i}: check limits, report errors, and store results.\n' for i in range(size)
+                ) + short
+                rows.append(measure(prompt, 256, True))
+                print(json.dumps({'case': label, 'repeat': rep + 1, **rows[-1]}))
+            print(json.dumps({'case': label, 'median': {key: statistics.median(row[key] for row in rows)
+                  if all(row[key] is not None for row in rows) else None for key in rows[0]}}))
+except Exception as exc:
+    # Do not expose server response bodies or local authentication data.
+    print(f'API check failed: {type(exc).__name__}, HTTP status={getattr(exc, "code", "n/a")}', file=sys.stderr)
+    sys.exit(1)
+PY
