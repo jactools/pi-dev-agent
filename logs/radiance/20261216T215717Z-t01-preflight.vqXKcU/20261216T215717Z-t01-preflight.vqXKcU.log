@@ -1,0 +1,19 @@
+Linux 7.0.0-38-generic x86_64
+crw-rw---- 1 root render 226, 128 Dec  9 09:20 /dev/dri/renderD128
+crw-rw---- 1 root render 236,   0 Dec  9 09:20 /dev/kfd
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        11Gi       2,3Gi       481Mi        18Gi        20Gi
+Swap:          1,9Gi       180Mi       1,7Gi
+NAME   SIZE MODEL                   TRAN   ROTA TYPE
+sda  465,8G CT500BX100SSD1          sata      0 disk
+sr0   1024M HL-DT-ST BD-RE BH16NS40 sata      0 rom
+SOURCE                  TARGET FSTYPE
+/dev/mapper/vgmint-root /      ext4
+Filesystem               Size  Used Avail Use% Mounted on
+/dev/mapper/vgmint-root  456G   93G  340G  22% /
+  Name:                    gfx1201                            
+      Name:                    amdgcn-amd-amdhsa--gfx1201         
+
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+
+exit_status=1

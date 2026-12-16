@@ -1,6 +1,0 @@
-Linux 7.0.0-38-generic x86_64
-crw-rw---- 1 root render 226, 128 Dec  9 09:20 /dev/dri/renderD128
-crw-rw---- 1 root render 236,   0 Dec  9 09:20 /dev/kfd
-scripts/radiance/preflight.sh: line 7: MODEL_DIR: Set MODEL_DIR to the existing model directory
-
-exit_status=1
