@@ -1,6 +1,6 @@
 # Implementation plan: Radiance + Qwen4 on one R9700
 
-**Status:** Refined; pilot not yet run.  
+**Status:** T01 preflight completed; T02 artifact preparation pending.  
 **Canonical plan:** `20261216-01-radiance-qwen4-on-r9700` in the `pi-dev-agent` document-store collection, topic `92746949eb4b485e9776ef870fc7b662`.
 
 ## Goal and scope
@@ -8,14 +8,38 @@
 Run Qwen4‑35B‑A3B on Ubuntu 24.04.4 with one Radeon AI PRO R9700 (32 GB) and the existing SATA SSD. Measure whether Radiance beats the current llama.cpp setup for coding, then make it an optional Pi provider if it passes. Keep llama.cpp and the current Pi default unchanged. No new hardware, public endpoint, Pi extension, or automatic fallback to a hosted provider is part of this pilot.
 
 ## Progress
-- **T01 — Partially ready, GPU-host execution blocked.** Preflight and shared logging scripts are added; script syntax and missing-input checks passed. The current container is Linux/aarch64 without `/dev/kfd`, so it is not the Ubuntu AMD GPU host. No benchmark ran. Evidence: `logs/radiance/20261216T213427Z-t01-preflight.fPk8DX/`.
-- **T02 — Scripts ready; artifacts and server pending.** `scripts/radiance/artifacts.sh` and `scripts/radiance/serve.sh` are added. They require the approved executable, model commit/checksum and destination directory; nothing was downloaded or served.
+- **T01 — Preflight completed.** R9700 (`gfx1201`), SATA storage, and sufficient disk space are available. The script still returned failure because Docker access was denied, so it must be rerun with the correct Docker group before proceeding. Evidence: `logs/radiance/20261216T215717Z-t01-preflight.vqXKcU/`.
+- [ ] **T02 — Container workflow scripted; pull, download and serve pending.** `install-container.sh`, `download-model.sh` and `serve-container.sh` are added alongside the native `artifacts.sh`/`serve.sh`. They require the pinned image reference, reviewed model commit/checksum and `MODEL_DIR`; nothing was pulled or served yet. Docker access on the GPU host must be sorted first.
 - **T03 — Scripts ready; measurements pending.** `scripts/radiance/measure.sh` covers model discovery, completion and SSE smoke and benchmark records. It is unexercised against a server; the llama.cpp and optional RAM comparisons remain pending.
 - **T04 — Pi smoke script ready; provider not connected.** `scripts/radiance/pi-smoke.sh` creates a disposable provider configuration and checks a read-tool round trip. No live provider is configured or validated.
 
 All five task scripts passed `bash -n`, and each produced its own timestamped log when inputs were missing. The plan records only status and evidence paths; detailed output stays in `logs/radiance/`.
 
 A [published single-card benchmark](https://blog.mfilipe.eu/post/local-llm-qwen4-r9700/) reported 171 vs 85 tok/s generation and 8,069 vs 1,569 tok/s prompt processing during agent tasks (Radiance vs llama.cpp), using NVMe for Radiance. These are reference points, not throughput targets for SATA. Measure on the actual host before deciding whether to move the lookup table or buy storage.
+
+## Install approach
+
+The host is the right place for this pilot, but use the **pinned container** rather than building a native binary. It keeps the ROCm runtime isolated from the host and supplies the Radiance executable, plugin and `hfget.sh`. A source build adds compiler/ROCm setup without improving the SATA-vs-RAM question.
+
+The current host user has no Docker socket permission. Do not broaden Docker access merely to run this pilot. Have the operator use the approved Docker route, or provide a root-approved image/container workflow. A native source install remains an alternative, but it is not the documented first choice.
+
+The documented container workflow is scripted:
+
+1. `scripts/radiance/install-container.sh` — verifies Docker access and pulls the pinned image (`RAD_IMAGE_REF`, a digest, never a floating tag).
+2. `scripts/radiance/download-model.sh` — downloads the pinned `.rad` from the reviewed Hugging Face commit into `MODEL_DIR` with resume, then verifies its SHA-256 (host `curl`; no Docker needed).
+3. `scripts/radiance/serve-container.sh disk` — serves the pinned container on loopback with a per-run YAML config (`MODEL_DIR` mounted read-only at `/models`, `/dev/kfd` + `/dev/dri`, render/video groups, `--init`, `--ulimit memlock=-1`). Stop the llama.cpp server first; the server binds `127.0.0.1` only.
+
+Radiance reads its configuration from a YAML file; it does not accept the old `--model` command line. The generated config sets `tp: 1`, `max-model-len: 32768`, `kv-cache-dtype: i8`, `ngram-placement` and `max-num-seqs: 1`. The native `serve.sh` remains an alternative for a source-built binary.
+
+The model download is:
+
+- repository: `StillDeadcode/qwen4-35b-a3b-iqr-v4`
+- file: `qwen4-35b-a3b-iq4r-v4-df2-1215.rad`
+- destination: the existing SATA-backed `MODEL_DIR`
+
+Pin the exact Hugging Face commit and verify the published artifact checksum before serving. Do not substitute `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL`; that GGUF belongs to the llama.cpp baseline and is not a Radiance container.
+
+Keep the existing llama.cpp installation unchanged. Stop its server only for the Radiance measurement window so both engines get the same GPU, then restore it afterward. With approximately 20 GiB available RAM, skip the RAM-placement run; test Radiance with `ngram-placement: disk` against the llama.cpp GGUF.
 
 ## Scripts, logs, and progress
 

@@ -21,7 +21,7 @@ printf '%s  %s\n' "$RAD_BINARY_SHA256" "$RAD_BINARY" "$RAD_MODEL_SHA256" "$model
 config="$RAD_RUN/$(basename "$RAD_RUN").yaml"
 printf '%s\n' 'server:' '  host: "127.0.0.1"' "  port: $port" 'models:' '  qwen4-35b-a3b:' \
   "    model: '$model'" '    tp: 1' '    max-model-len: 32768' '    kv-cache-dtype: i8' \
-  "    ngram-placement: $placement" '    num-speculative-tokens: 3' > "$config"
+  "    ngram-placement: $placement" '    max-num-seqs: 1' > "$config"
 "$RAD_BINARY" --config "$config" --check
 # Foreground: stop with Ctrl-C in this terminal before changing placement.
 "$RAD_BINARY" --config "$config"
