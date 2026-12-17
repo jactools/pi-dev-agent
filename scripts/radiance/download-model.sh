@@ -36,26 +36,34 @@ if [ -f "$RAD_MODEL" ]; then
   exit 0
 fi
 # -C - resumes interrupted transfers; pin to the immutable commit so resume stays consistent.
-partial=$(mktemp "./$RAD_MODEL.partial.XXXXXX")
+# The partial file name is STABLE across runs (the commit-pinned URL never changes, so a
+# resumed transfer always continues the same object). A mktemp name per run would resume
+# an empty file and restart from byte 0, orphaning the bytes of previous runs.
+partial="./$RAD_MODEL.partial"
 trap 'rc=$?; [ -f "${partial:-}" ] && [ ! -s "${partial:-}" ] && rm -f -- "${partial:-}"; exit "$rc"' EXIT
 # curl's progress bar buffers while writing to a redirected file, so the log would stay
 # empty for the whole transfer. Stream the bytes to stdout instead and append progress to
 # the log from a monitor that watches the partial file's size every 30 s.
 rc=0
+# The evidence log is this run's file only; point RAD_TAIL_AT at a file to also mirror
+# progress there (e.g. a fixed path you tail -f from another shell).
+RAD_TAIL_AT=${RAD_TAIL_AT:-}
 monitor_log() {
-  local last="" size rate
+  local last="" size rate target
   while :; do
-    sleep 30
+    sleep "${RAD_PROGRESS_INTERVAL:-30}"
     size=$(stat -c %s "$partial" 2>/dev/null) || return 0
     [ -n "$size" ] || return 0
     if [ -n "$last" ] && [ "$size" -ge "$last" ]; then
       rate=$(( (size - last) / 30 ))
-      printf 'progress: %.2f GiB downloaded, ~%d MiB/s\n' \
-        "$(awk -v s="$size" 'BEGIN{print s/1073741824}')" "$(( rate / 1048576 ))" >> "$RAD_LOG"
+      target=$(printf 'progress: %.2f GiB downloaded, ~%d MiB/s\n' \
+        "$(awk -v s="$size" 'BEGIN{print s/1073741824}')" "$(( rate / 1048576 ))")
     else
-      printf 'progress: %.2f GiB downloaded\n' \
-        "$(awk -v s="$size" 'BEGIN{print s/1073741824}')" >> "$RAD_LOG"
+      target=$(printf 'progress: %.2f GiB downloaded\n' \
+        "$(awk -v s="$size" 'BEGIN{print s/1073741824}')")
     fi
+    printf '%s\n' "$target" >> "$RAD_LOG"
+    if [ -n "$RAD_TAIL_AT" ]; then printf '%s\n' "$target" >> "$RAD_TAIL_AT" || true; fi
     last=$size
   done
 }
