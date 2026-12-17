@@ -2,15 +2,14 @@
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 rad_log t03-measure
 # A wrapper (e.g. measure-baseline.sh) may have resolved endpoint/model into
-# handoff files inside this run's evidence dir; those win over the environment
-# so the two can never disagree about which server/model was measured.
-if [ -f "$RAD_RUN/endpoint" ]; then
-  RADIANCE_BASE_URL=$(cat "$RAD_RUN/endpoint")
-  export RADIANCE_BASE_URL
-fi
-if [ -f "$RAD_RUN/model_id" ]; then
-  RAD_MODEL_ID=$(cat "$RAD_RUN/model_id")
+# handoff files in ITS run dir; rad_log above mktemps a fresh $RAD_RUN, so the
+# wrapper points at that dir via RAD_HANDOFF. Those values win over the
+# environment so the two can never disagree about which server/model ran.
+if [ -n "${RAD_HANDOFF:-}" ] && [ -f "$RAD_HANDOFF/model_id" ]; then
+  [ -f "$RAD_HANDOFF/endpoint" ] && RADIANCE_BASE_URL=$(cat "$RAD_HANDOFF/endpoint") && export RADIANCE_BASE_URL
+  RAD_MODEL_ID=$(cat "$RAD_HANDOFF/model_id")
   export RAD_MODEL_ID
+  printf 'handoff from %s: endpoint=%s model=%s\n' "$RAD_HANDOFF" "$RADIANCE_BASE_URL" "$RAD_MODEL_ID"
 fi
 rad_endpoint
 : "${RAD_MODEL_ID:?Set RAD_MODEL_ID to the exact endpoint model ID}"
