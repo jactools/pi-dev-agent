@@ -1,0 +1,15 @@
+progress: 2,85 GiB downloaded
+progress: 6,00 GiB downloaded, ~107 MiB/s
+progress: 9,03 GiB downloaded, ~103 MiB/s
+progress: 11,33 GiB downloaded, ~78 MiB/s
+progress: 14,51 GiB downloaded, ~108 MiB/s
+progress: 17,68 GiB downloaded, ~108 MiB/s
+progress: 20,84 GiB downloaded, ~107 MiB/s
+progress: 24,02 GiB downloaded, ~108 MiB/s
+progress: 27,18 GiB downloaded, ~107 MiB/s
+progress: 30,09 GiB downloaded, ~99 MiB/s
+progress: 33,26 GiB downloaded, ~108 MiB/s
+progress: 36,43 GiB downloaded, ~108 MiB/s
+progress: 39,46 GiB downloaded, ~103 MiB/s
+./qwen4-35b-a3b-iq4r-v4-df2-1215.rad.partial: OK
+-rw------- 1 jac jac 43512446976 Dec 17 23:06 qwen4-35b-a3b-iq4r-v4-df2-1215.rad
