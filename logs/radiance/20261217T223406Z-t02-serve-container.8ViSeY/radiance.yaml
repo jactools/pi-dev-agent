@@ -1,0 +1,11 @@
+server:
+  host: "127.0.0.1"
+  port: 8000
+models:
+  qwen4-35b-a3b:
+    model: /models/qwen4-35b-a3b-iq4r-v4-df2-1215.rad
+    tp: 1
+    max-model-len: 32768
+    kv-cache-dtype: i8
+    ngram-placement: disk
+    max-num-seqs: 1
