@@ -93,6 +93,9 @@ try:
                   if all(row[key] is not None for row in rows) else None for key in rows[0]}}))
 except Exception as exc:
     # Do not expose server response bodies or local authentication data.
-    print(f'API check failed: {type(exc).__name__}, HTTP status={getattr(exc, "code", "n/a")}', file=sys.stderr)
+    # The exception message is script-authored (never server-controlled), so it
+    # is safe to print — it is what distinguishes e.g. 'Model not listed' from
+    # 'Empty completion'.
+    print(f'API check failed: {type(exc).__name__}: {exc}, HTTP status={getattr(exc, "code", "n/a")}', file=sys.stderr)
     sys.exit(1)
 PY
