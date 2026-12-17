@@ -38,7 +38,6 @@ fi
 export LD_LIBRARY_PATH="$(IFS=:; echo "${library_paths[*]}")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
 # UD-Q4_K_M
-#  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
 args=(
   --load-mode mmap
   -ot per_layer_token_embd=CPU
@@ -50,7 +49,7 @@ args=(
   --cache-type-v q8_0
   --parallel 1
   -t 4
-  -c 100000
+  -c 180000
   -b 2048
   -ub 1024
   -lv 4
@@ -61,7 +60,7 @@ args=(
   --min-p 0.0
   --spec-type draft-mtp
   --spec-draft-n-max 2
-  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
   --no-reasoning-preserve
 )
 
