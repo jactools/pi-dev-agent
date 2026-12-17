@@ -1,0 +1,3 @@
+./scripts/radiance/install-container.sh: line 5: RAD_IMAGE_REF: Set RAD_IMAGE_REF to the reviewed pinned image reference, e.g. stilldeadcode/radiance@sha256:...
+
+exit_status=1
