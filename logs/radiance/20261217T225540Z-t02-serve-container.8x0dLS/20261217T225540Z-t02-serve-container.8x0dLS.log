@@ -263,3 +263,12 @@ I model qwen4-35b-a3b serves  (/v1/completions; /v1/chat/completions with tools 
 I model qwen4-35b-a3b: ready
 I model qwen4-35b-a3b: loaded on card(s) 0 in 44.1 s, holding 20.36 GiB a card (paging owner 1)
 I server: listening on http://127.0.0.1:8000 (12 threads, up to 72)
+I req chatcmpl-306af393c641c2444ef8482a chat from 127.0.0.1:37560 model=qwen4-35b-a3b msgs=1 tools=0 prompt=28 tok n=1 max_tokens=64
+I recorded pass: draft pass -1 at 28 token(s) -- 18 records, 5 of the 18 dispatches unordered behind the one before; 0 host op(s), 0 table refresh point(s) and 0 routing report(s) between the played stretches
+I recorded pass: draft pass 1 at 8 token(s) -- 110 records, 10 of the 110 dispatches unordered behind the one before; 0 host op(s), 0 table refresh point(s) and 0 routing report(s) between the played stretches
+I recorded pass: draft pass 0 at 8 token(s) -- 743 records, 179 of the 741 dispatches unordered behind the one before; 1 host op(s), 336 table refresh point(s) and 40 routing report(s) between the played stretches
+I req chatcmpl-306af393c641c2444ef8482a done from 127.0.0.1:37560 finish=length prompt=28 (cache 0) gen=64 reason=64 ttft=0.17s 171.2 tok/s 0.54s
+I req chatcmpl-07b1266f10dda801f01cd234 chat from 127.0.0.1:60900 model=qwen4-35b-a3b msgs=1 tools=0 prompt=36 tok n=1 max_tokens=64
+I req chatcmpl-07b1266f10dda801f01cd234 done from 127.0.0.1:60900 finish=length prompt=36 (cache 0) gen=64 reason=64 ttft=0.03s 195.8 tok/s 0.35s
+I req chatcmpl-b172d39855c8e38919d89d0c chat stream from 127.0.0.1:60914 model=qwen4-35b-a3b msgs=1 tools=0 prompt=36 tok n=1 max_tokens=64
+I req chatcmpl-b172d39855c8e38919d89d0c done from 127.0.0.1:60914 finish=length prompt=36 (cache 0) gen=64 reason=64 ttft=0.02s 220.7 tok/s 0.31s

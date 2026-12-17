@@ -1,0 +1,3 @@
+{"ttft_s": 0.026463379999768222, "total_s": 0.3123897119994581, "prompt_tokens": 36, "completion_tokens": 64, "approx_decode_tok_s": 223.83387900093587}
+
+exit_status=0
