@@ -31,11 +31,6 @@ The documented container workflow is scripted:
 
 Radiance reads its configuration from a YAML file; it does not accept the old `--model` command line. The generated config sets `tp: 1`, `max-model-len: 32768`, `kv-cache-dtype: i8`, `ngram-placement` and `max-num-seqs: 1`. The native `serve.sh` remains an alternative for a source-built binary.
 
-The model download is:
-
-- repository: `StillDeadcode/qwen4-35b-a3b-iqr-v4`
-- file: `qwen4-35b-a3b-iq4r-v4-df2-1215.rad`
-- destination: the existing SATA-backed `MODEL_DIR`
 
 Pin the exact Hugging Face commit and verify the published artifact checksum before serving. Do not substitute `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL`; that GGUF belongs to the llama.cpp baseline and is not a Radiance container.
 
