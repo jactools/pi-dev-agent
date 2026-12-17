@@ -285,3 +285,6 @@ I req chatcmpl-9b0fbc2deaa44da8876ab0a4 chat stream from 127.0.0.1:48926 model=q
 I req chatcmpl-9b0fbc2deaa44da8876ab0a4 done from 127.0.0.1:48926 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.93s 177.8 tok/s 3.37s
 I req chatcmpl-cef48ffb89b09e40b97976f7 chat stream from 127.0.0.1:53238 model=qwen4-35b-a3b msgs=1 tools=0 prompt=20532 tok n=1 max_tokens=256
 I req chatcmpl-cef48ffb89b09e40b97976f7 done from 127.0.0.1:53238 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.93s 180.4 tok/s 3.35s
+I stopping: draining in-flight requests
+
+exit_status=130
