@@ -26,5 +26,9 @@ printf 'llama endpoint: %s\nmodel id: [%s]\nlisted ids: %s\n' "$LLAMA_BASE_URL" 
 
 # Same fixtures, same measurement code as the Radiance run — only the endpoint
 # and model ID differ, so the two evidence sets are directly comparable.
-RADIANCE_BASE_URL=$LLAMA_BASE_URL RAD_MODEL_ID=$model_id \
-  exec "$(dirname -- "${BASH_SOURCE[0]}")/measure.sh" "${1:-bench}"
+# Hand the resolved values to measure.sh via files in this run's evidence dir
+# (measure.sh prefers them over the environment) — an env-var prefix has proven
+# unreliable across sync/deploy boundaries, and files make the handoff auditable.
+printf '%s' "$LLAMA_BASE_URL" > "$RAD_RUN/endpoint"
+printf '%s' "$model_id" > "$RAD_RUN/model_id"
+exec "$(dirname -- "${BASH_SOURCE[0]}")/measure.sh" "${1:-bench}"
