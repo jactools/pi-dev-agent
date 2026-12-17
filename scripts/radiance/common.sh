@@ -13,11 +13,9 @@ if [ -f "$RAD_ENV_FILE" ]; then
 fi
 rad_die() {
   printf '%s\n' "$*" >&2
-  if [ -n "${RAD_LOG:-}" ]; then
-    printf 'exit_status=1\n' >&2
-  else
-    exit 1
-  fi
+  # Always exit: after rad_log the EXIT trap records exit_status; without rad_log
+  # there is no trap and plain exit 1 applies. Never return — callers rely on this.
+  exit 1
 }
 rad_log() {
   mkdir -p "$RAD_LOG_DIR"
