@@ -36,7 +36,10 @@ def measure(prompt, limit, stream):
     done = False
     with request('/chat/completions', body) as response:
         if not stream:
-            if not json.load(response)['choices'][0]['message'].get('content'):
+            message = json.load(response)['choices'][0]['message']
+            # Reasoning models may put the answer in reasoning_content, or spend
+            # the whole budget on reasoning; any generated text is a valid reply.
+            if not (message.get('content') or message.get('reasoning_content')):
                 raise ValueError('Empty completion')
             return
         for line in response:
@@ -48,7 +51,10 @@ def measure(prompt, limit, stream):
                 break
             event = json.loads(value)
             usage = event.get('usage') or usage
-            if first is None and any(choice.get('delta', {}).get('content') for choice in event.get('choices', [])):
+            # First content OR reasoning delta marks time-to-first-token.
+            if first is None and any(
+                choice.get('delta', {}).get('content') or choice.get('delta', {}).get('reasoning_content')
+                for choice in event.get('choices', [])):
                 first = time.monotonic()
     end = time.monotonic()
     if first is None or not done:
@@ -57,7 +63,9 @@ def measure(prompt, limit, stream):
     return {'ttft_s': first-start, 'total_s': end-start,
             'prompt_tokens': usage.get('prompt_tokens') if usage else None,
             'completion_tokens': count,
-            'approx_decode_tok_s': (count-1)/(end-first) if count and count > 1 and end > first else None}
+            # From server usage, not a content-token guess: authoritative for
+            # reasoning models whose final answer may be short.
+            'approx_decode_tok_s': count/(end-first) if count and count > 1 and end > first else None}
 
 
 try:
