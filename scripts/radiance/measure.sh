@@ -73,8 +73,12 @@ try:
     if mode not in ('smoke', 'bench'):
         raise ValueError('Expected smoke or bench')
     with request('/models') as response:
-        if model not in {row['id'] for row in json.load(response)['data']}:
-            raise ValueError('Model not listed by server')
+        listed = [row['id'] for row in json.load(response)['data']]
+        if model not in listed:
+            # The message is script-authored; listing IDs are server-authored but
+            # are not credentials or response bodies — this is what distinguishes
+            # a typo'd RAD_MODEL_ID from a server hiccup.
+            raise ValueError(f'Model not listed by server: want {model!r}, listed {listed!r}')
     short = 'Explain three straightforward practices for writing maintainable Python, with examples.'
     if mode == 'smoke':
         measure(short, 64, False)
