@@ -272,3 +272,16 @@ I req chatcmpl-07b1266f10dda801f01cd234 chat from 127.0.0.1:60900 model=qwen4-35
 I req chatcmpl-07b1266f10dda801f01cd234 done from 127.0.0.1:60900 finish=length prompt=36 (cache 0) gen=64 reason=64 ttft=0.03s 195.8 tok/s 0.35s
 I req chatcmpl-b172d39855c8e38919d89d0c chat stream from 127.0.0.1:60914 model=qwen4-35b-a3b msgs=1 tools=0 prompt=36 tok n=1 max_tokens=64
 I req chatcmpl-b172d39855c8e38919d89d0c done from 127.0.0.1:60914 finish=length prompt=36 (cache 0) gen=64 reason=64 ttft=0.02s 220.7 tok/s 0.31s
+I req chatcmpl-422828f8923c06a8a692d4d6 chat stream from 127.0.0.1:52896 model=qwen4-35b-a3b msgs=1 tools=0 prompt=42 tok n=1 max_tokens=256
+I req chatcmpl-422828f8923c06a8a692d4d6 done from 127.0.0.1:52896 finish=length prompt=42 (cache 0) gen=256 reason=256 ttft=0.03s 173.1 tok/s 1.51s
+I req chatcmpl-7da9fd814ba9d9914052200a chat stream from 127.0.0.1:48914 model=qwen4-35b-a3b msgs=1 tools=0 prompt=42 tok n=1 max_tokens=256
+I req chatcmpl-7da9fd814ba9d9914052200a done from 127.0.0.1:48914 finish=length prompt=42 (cache 0) gen=256 reason=256 ttft=0.03s 197.5 tok/s 1.32s
+I req chatcmpl-be4b3ea097938f1401f68157 chat stream from 127.0.0.1:48920 model=qwen4-35b-a3b msgs=1 tools=0 prompt=42 tok n=1 max_tokens=256
+I req chatcmpl-be4b3ea097938f1401f68157 done from 127.0.0.1:48920 finish=length prompt=42 (cache 0) gen=256 reason=256 ttft=0.03s 174.2 tok/s 1.49s
+I req chatcmpl-4bc1e6f238eb80b122bbcebc chat stream from 127.0.0.1:48922 model=qwen4-35b-a3b msgs=1 tools=0 prompt=20532 tok n=1 max_tokens=256
+I device: card 0 copy lists go to DMA engine 0 on a queue of this process's own (2.0 ms to open)
+I req chatcmpl-4bc1e6f238eb80b122bbcebc done from 127.0.0.1:48922 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.98s 164.5 tok/s 3.53s
+I req chatcmpl-9b0fbc2deaa44da8876ab0a4 chat stream from 127.0.0.1:48926 model=qwen4-35b-a3b msgs=1 tools=0 prompt=20532 tok n=1 max_tokens=256
+I req chatcmpl-9b0fbc2deaa44da8876ab0a4 done from 127.0.0.1:48926 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.93s 177.8 tok/s 3.37s
+I req chatcmpl-cef48ffb89b09e40b97976f7 chat stream from 127.0.0.1:53238 model=qwen4-35b-a3b msgs=1 tools=0 prompt=20532 tok n=1 max_tokens=256
+I req chatcmpl-cef48ffb89b09e40b97976f7 done from 127.0.0.1:53238 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.93s 180.4 tok/s 3.35s
