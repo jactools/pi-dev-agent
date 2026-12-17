@@ -17,9 +17,12 @@ esac
 # llama-server's OpenAI-compatible listing is the source of truth for the model
 # ID; fail early with the actual IDs rather than guessing.
 models=$(curl -fsS --max-time 10 "$LLAMA_BASE_URL/models") || rad_die "Cannot reach $LLAMA_BASE_URL/models — is llama-server running?"
-model_id=$(printf '%s' "$models" | python3 -c 'import json,sys; rows=json.load(sys.stdin)["data"]; print(rows[0]["id"] if rows else "")')
+# Parse in the same interpreter that will do the membership check, so a parsing
+# difference cannot make a listed model look unlisted.
+model_id=$(printf '%s' "$models" | python3 -c 'import json,sys; rows=json.load(sys.stdin)["data"]; print(rows[0]["id"] if rows else "")') || rad_die 'Cannot parse /v1/models response'
 [ -n "$model_id" ] || rad_die 'llama-server listed no models'
-printf 'llama endpoint: %s\nmodel id: %s\n' "$LLAMA_BASE_URL" "$model_id"
+printf 'llama endpoint: %s\nmodel id: [%s]\nlisted ids: %s\n' "$LLAMA_BASE_URL" "$model_id" \
+  "$(printf '%s' "$models" | python3 -c 'import json,sys; print([r["id"] for r in json.load(sys.stdin)["data"]])')"
 
 # Same fixtures, same measurement code as the Radiance run — only the endpoint
 # and model ID differ, so the two evidence sets are directly comparable.
