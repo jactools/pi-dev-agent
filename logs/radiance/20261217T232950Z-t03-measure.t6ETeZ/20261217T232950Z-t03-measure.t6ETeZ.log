@@ -1,3 +1,0 @@
-API check failed: ValueError: Model not listed by server: want 'qwen4-35b-a3b', listed ['unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL'], HTTP status=n/a
-
-exit_status=1

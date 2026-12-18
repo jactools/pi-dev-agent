@@ -1,3 +1,0 @@
-scripts/radiance/download-model.sh: line 6: RAD_HF_REVISION: Set RAD_HF_REVISION to the reviewed 40-character Hugging Face commit
-
-exit_status=1

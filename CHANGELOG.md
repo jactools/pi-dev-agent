@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **`scripts/radiance.logrotate`** — logrotate config for `/var/log/radiance.log` (daily, rotate 14, compress, copytruncate — required because the unit uses `StandardOutput=append:`). Install to `/etc/logrotate.d/radiance`.
+
 ### Changed
 - **Radiance pilot scripts: evidence logs removed.** `rad_log` no longer redirects run output into per-run `logs/radiance/<timestamp>` evidence dirs or prints an `Evidence:` pointer. Scripts now emit plain log entries to stdout/stderr — captured by `radiance.service` into `/var/log/radiance.log` under systemd, printed to the terminal for manual runs. Per-run scratch artifacts (per-run config, handoff files, Pi smoke workspace) moved to `mktemp -d` dirs under `/tmp`. Download progress in `download-model.sh` goes to stderr.
 

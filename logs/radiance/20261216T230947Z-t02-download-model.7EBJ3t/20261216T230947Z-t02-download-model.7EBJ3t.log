@@ -1,3 +1,0 @@
-scripts/radiance/download-model.sh: line 10: RAD_MODEL_SHA256: unbound variable
-
-exit_status=1

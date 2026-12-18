@@ -1,3 +1,0 @@
-scripts/radiance/install-container.sh: line 6: docker: command not found
-
-exit_status=127

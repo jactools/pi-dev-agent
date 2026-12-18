@@ -1,3 +1,0 @@
-llama endpoint: http://127.0.0.1:1234/v1
-model id: unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
-Evidence: logs/radiance/20261217T232241Z-t03-measure.vNbKco/20261217T232241Z-t03-measure.vNbKco.log
