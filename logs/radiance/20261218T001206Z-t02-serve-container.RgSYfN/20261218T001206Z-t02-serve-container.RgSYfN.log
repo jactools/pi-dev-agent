@@ -287,3 +287,6 @@ I req chatcmpl-6e02aebba90ee1b1dd7041c4 done from 127.0.0.1:49204 finish=length 
 I req chatcmpl-d30ba6a5540c9ebfbb9fc347 chat stream from 127.0.0.1:49218 model=qwen4-35b-a3b msgs=1 tools=0 prompt=20532 tok n=1 max_tokens=256
 I req chatcmpl-d30ba6a5540c9ebfbb9fc347 done from 127.0.0.1:49218 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.93s 180.2 tok/s 3.35s
 I req refused from 127.0.0.1:33608 -> 400 invalid_request_error: This model's maximum context length is 180000 tokens: the request (194132 tokens) exceeds the available context size (180000 tokens) and leaves nothing to generate into; shorten the prompt by at least 14133 tokens
+I stopping: draining in-flight requests
+
+exit_status=130

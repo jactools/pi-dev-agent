@@ -1,0 +1,11 @@
+API check failed: HTTPError 400 Bad Request: {"error":{"message":"This model's maximum context length is 180000 tokens: the request (194132 tokens) exceeds the available context size (180000 tokens) and leaves nothing to generate into; shorten the prompt by at least 14133 tokens","type":"invalid_request_error","param":"messages","code":"context_length_exceeded","n_prompt_tokens":194132,"n_ctx":180000}}
+{"case": "short", "repeat": 1, "ttft_s": 0.18966244599869242, "total_s": 1.6827013259990053, "prompt_tokens": 42, "completion_tokens": 256, "approx_decode_tok_s": 171.4623801357044}
+{"case": "short", "repeat": 2, "ttft_s": 0.030538779999915278, "total_s": 1.3296756250001636, "prompt_tokens": 42, "completion_tokens": 256, "approx_decode_tok_s": 197.0539139007724}
+{"case": "short", "repeat": 3, "ttft_s": 0.02922058699914487, "total_s": 1.5030299099998956, "prompt_tokens": 42, "completion_tokens": 256, "approx_decode_tok_s": 173.6995390141589}
+{"case": "short", "median": {"ttft_s": 0.030538779999915278, "total_s": 1.5030299099998956, "prompt_tokens": 42, "completion_tokens": 256, "approx_decode_tok_s": 173.6995390141589}}
+{"case": "long", "repeat": 1, "ttft_s": 1.9883163639988197, "total_s": 3.55187597099939, "prompt_tokens": 20532, "completion_tokens": 256, "approx_decode_tok_s": 163.72896744953235}
+{"case": "long", "repeat": 2, "ttft_s": 1.940345539000191, "total_s": 3.3855634659994394, "prompt_tokens": 20532, "completion_tokens": 256, "approx_decode_tok_s": 177.1359150875888}
+{"case": "long", "repeat": 3, "ttft_s": 1.939026317000753, "total_s": 3.365150743000413, "prompt_tokens": 20532, "completion_tokens": 256, "approx_decode_tok_s": 179.50747868339295}
+{"case": "long", "median": {"ttft_s": 1.940345539000191, "total_s": 3.3855634659994394, "prompt_tokens": 20532, "completion_tokens": 256, "approx_decode_tok_s": 177.1359150875888}}
+
+exit_status=1
