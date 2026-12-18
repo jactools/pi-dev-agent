@@ -27,16 +27,22 @@ RAD_PLACEMENT=${RAD_PLACEMENT:-}
 if [ -n "$RAD_PLACEMENT" ]; then
   [[ "$RAD_PLACEMENT" =~ ^[A-Za-z0-9_-]+$ ]] || rad_die 'RAD_PLACEMENT must be a single word'
 fi
+# Context cap. Default 32768 (the pilot config); override RAD_MAX_MODEL_LEN to
+# probe longer contexts (e.g. 180000) to exercise the SSD tier. The model reports
+# a 1,048,576-token ceiling at startup, so anything up to that is servable.
+max_model_len=${RAD_MAX_MODEL_LEN:-32768}
+[[ "$max_model_len" =~ ^[1-9][0-9]{0,6}$ ]] && [ "$max_model_len" -le 1048576 ] \
+  || rad_die 'RAD_MAX_MODEL_LEN must be an integer up to 1048576'
 config="$RAD_RUN/radiance.yaml"
 {
   printf '%s\n' 'server:' '  host: "127.0.0.1"' "  port: $port" 'models:' '  qwen4-35b-a3b:' \
-    "    model: /models/$RAD_MODEL" '    tp: 1' '    max-model-len: 32768' '    kv-cache-dtype: i8' \
+    "    model: /models/$RAD_MODEL" '    tp: 1' "    max-model-len: $max_model_len" '    kv-cache-dtype: i8' \
     "    ngram-placement: $placement" '    max-num-seqs: 1'
   if [ -n "$RAD_PLACEMENT" ]; then printf 'placement: %s\n' "$RAD_PLACEMENT"; fi
 } > "$config"
 cat "$config"
-printf 'image: %s\nport: %s\nngram-placement: %s\nplacement: %s\n' \
-  "$RAD_IMAGE_REF" "$port" "$placement" "${RAD_PLACEMENT:-<image default>}"
+printf 'image: %s\nport: %s\nmax-model-len: %s\nngram-placement: %s\nplacement: %s\n' \
+  "$RAD_IMAGE_REF" "$port" "$max_model_len" "$placement" "${RAD_PLACEMENT:-<image default>}"
 # --network host is ONLY safe because the config binds 127.0.0.1; the container
 # shares the host network stack, so the app-level bind is the sole loopback guard
 # (a bridge network with -p 127.0.0.1:$port:$port would enforce it in Docker).

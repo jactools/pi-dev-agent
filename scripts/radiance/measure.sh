@@ -94,9 +94,15 @@ try:
         measure(short, 64, False)
         print(json.dumps(measure(short, 64, True)))
     else:
-        for label, size in [('short', 0), ('long', 1200)]:
+        # size = number of fixture lines; ~17 tokens/line, so 1200 ≈ 20.5K and
+        # 10800 ≈ 180K prompt tokens (the SSD-tier probe). A long-context case is
+        # expensive (prefill scales with prompt), so it runs once, not three times.
+        cases = [('short', 0, 3), ('long', 1200, 3)]
+        if os.getenv('RAD_CTX_PROBE'):
+            cases.append(('ctx180k', 10800, 1))
+        for label, size, reps in cases:
             rows = []
-            for rep in range(3):
+            for rep in range(reps):
                 # Vary the first line to limit reuse of a long cached prefix.
                 prompt = f'Fixture run {rep}.\n' + ''.join(
                     f'Entry {i}: check limits, report errors, and store results.\n' for i in range(size)
