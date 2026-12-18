@@ -295,3 +295,8 @@ I req chatcmpl-742303fc71b266adfc54ac26 chat stream from 127.0.0.1:54964 model=q
 I req chatcmpl-742303fc71b266adfc54ac26 done from 127.0.0.1:54964 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.92s 190.6 tok/s 3.26s
 I req chatcmpl-5030d6805150060b9806189d chat stream from 127.0.0.1:54970 model=qwen4-35b-a3b msgs=1 tools=0 prompt=160932 tok n=1 max_tokens=256
 I req chatcmpl-5030d6805150060b9806189d done from 127.0.0.1:54970 finish=length prompt=160932 (cache 0) gen=256 reason=256 ttft=15.78s 163.6 tok/s 17.41s
+I gbnf: compiled a grammar of 110 rules in 173.8 ms: 574 mask keys (14 dense, 4 deep at most), 35168 remainder nodes, 1.7 MiB
+I req chatcmpl-001312abd01ae26ffabd8d78 chat stream from 127.0.0.1:57538 model=qwen4-35b-a3b msgs=2 tools=1 prompt=3683 tok n=1 max_tokens=512
+I req chatcmpl-001312abd01ae26ffabd8d78 done from 127.0.0.1:57538 finish=tool_calls prompt=3683 (cache 0) gen=48 reason=23 ttft=0.78s 298.1 tok/s 0.95s
+I req chatcmpl-479a7cebcc575916a15073be chat stream from 127.0.0.1:57544 model=qwen4-35b-a3b msgs=4 tools=1 prompt=3753 tok n=1 max_tokens=512
+I req chatcmpl-479a7cebcc575916a15073be done from 127.0.0.1:57544 finish=stop prompt=3753 (cache 0) gen=53 reason=41 ttft=0.35s 252.1 tok/s 0.56s

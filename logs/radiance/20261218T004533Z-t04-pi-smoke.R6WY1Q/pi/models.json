@@ -1,0 +1,1 @@
+{"providers": {"radiance-pilot": {"baseUrl": "http://127.0.0.1:1234/v1", "api": "openai-completions", "apiKey": "$RADIANCE_API_KEY", "models": [{"id": "qwen4-35b-a3b", "contextWindow": 32768, "maxTokens": 512}]}}}
