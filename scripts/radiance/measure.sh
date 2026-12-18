@@ -94,12 +94,13 @@ try:
         measure(short, 64, False)
         print(json.dumps(measure(short, 64, True)))
     else:
-        # size = number of fixture lines; ~17 tokens/line, so 1200 ≈ 20.5K and
-        # 10800 ≈ 180K prompt tokens (the SSD-tier probe). A long-context case is
-        # expensive (prefill scales with prompt), so it runs once, not three times.
+        # size = number of fixture lines; ~18 tokens/line, so 1200 ≈ 20.5K and
+        # 9000 ≈ 161K prompt tokens (the SSD-tier probe, under the 180K cap with
+        # headroom for the 256-token completion). A long-context case is expensive
+        # (prefill scales with prompt), so it runs once, not three times.
         cases = [('short', 0, 3), ('long', 1200, 3)]
         if os.getenv('RAD_CTX_PROBE'):
-            cases.append(('ctx180k', 10800, 1))
+            cases.append(('ctx160k', 9000, 1))
         for label, size, reps in cases:
             rows = []
             for rep in range(reps):
