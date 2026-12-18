@@ -281,3 +281,17 @@ I req chatcmpl-a2665d75d9b3350adcb0ebe9 done from 127.0.0.1:47896 finish=length 
 I req chatcmpl-124a9884b02445adc973ee6d chat stream from 127.0.0.1:47904 model=qwen4-35b-a3b msgs=1 tools=0 prompt=20532 tok n=1 max_tokens=256
 I req chatcmpl-124a9884b02445adc973ee6d done from 127.0.0.1:47904 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.93s 179.8 tok/s 3.36s
 I req refused from 127.0.0.1:41758 -> 400 invalid_request_error: This model's maximum context length is 180000 tokens: the request (194132 tokens) exceeds the available context size (180000 tokens) and leaves nothing to generate into; shorten the prompt by at least 14133 tokens
+I req chatcmpl-6f86e40a1a52a3648a3c7fc7 chat stream from 127.0.0.1:57212 model=qwen4-35b-a3b msgs=1 tools=0 prompt=42 tok n=1 max_tokens=256
+I req chatcmpl-6f86e40a1a52a3648a3c7fc7 done from 127.0.0.1:57212 finish=length prompt=42 (cache 0) gen=256 reason=256 ttft=0.03s 191.8 tok/s 1.36s
+I req chatcmpl-cc89dec8c833fcf00991e13e chat stream from 127.0.0.1:57216 model=qwen4-35b-a3b msgs=1 tools=0 prompt=42 tok n=1 max_tokens=256
+I req chatcmpl-cc89dec8c833fcf00991e13e done from 127.0.0.1:57216 finish=length prompt=42 (cache 0) gen=256 reason=256 ttft=0.03s 213.9 tok/s 1.22s
+I req chatcmpl-c591fa38b478014b949fb03d chat stream from 127.0.0.1:57224 model=qwen4-35b-a3b msgs=1 tools=0 prompt=42 tok n=1 max_tokens=256
+I req chatcmpl-c591fa38b478014b949fb03d done from 127.0.0.1:57224 finish=length prompt=42 (cache 0) gen=256 reason=256 ttft=0.03s 188.3 tok/s 1.38s
+I req chatcmpl-3fd64f1ce202df301159a66b chat stream from 127.0.0.1:57234 model=qwen4-35b-a3b msgs=1 tools=0 prompt=20532 tok n=1 max_tokens=256
+I req chatcmpl-3fd64f1ce202df301159a66b done from 127.0.0.1:57234 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.92s 177.1 tok/s 3.36s
+I req chatcmpl-ceb4d82ba6d2a57dc89147bc chat stream from 127.0.0.1:57250 model=qwen4-35b-a3b msgs=1 tools=0 prompt=20532 tok n=1 max_tokens=256
+I req chatcmpl-ceb4d82ba6d2a57dc89147bc done from 127.0.0.1:57250 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.92s 188.4 tok/s 3.28s
+I req chatcmpl-742303fc71b266adfc54ac26 chat stream from 127.0.0.1:54964 model=qwen4-35b-a3b msgs=1 tools=0 prompt=20532 tok n=1 max_tokens=256
+I req chatcmpl-742303fc71b266adfc54ac26 done from 127.0.0.1:54964 finish=length prompt=20532 (cache 0) gen=256 reason=256 ttft=1.92s 190.6 tok/s 3.26s
+I req chatcmpl-5030d6805150060b9806189d chat stream from 127.0.0.1:54970 model=qwen4-35b-a3b msgs=1 tools=0 prompt=160932 tok n=1 max_tokens=256
+I req chatcmpl-5030d6805150060b9806189d done from 127.0.0.1:54970 finish=length prompt=160932 (cache 0) gen=256 reason=256 ttft=15.78s 163.6 tok/s 17.41s
