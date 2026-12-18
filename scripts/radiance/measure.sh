@@ -111,6 +111,16 @@ try:
                 print(json.dumps({'case': label, 'repeat': rep + 1, **rows[-1]}))
             print(json.dumps({'case': label, 'median': {key: statistics.median(row[key] for row in rows)
                   if all(row[key] is not None for row in rows) else None for key in rows[0]}}))
+except urllib.error.HTTPError as exc:
+    # The server's error body is the only place that says WHY a request was
+    # rejected (e.g. context length exceeded). It is a short diagnostic string,
+    # not a credential or private prompt, so surface it truncated.
+    try:
+        detail = exc.read(500).decode('utf-8', 'replace').strip()
+    except Exception:
+        detail = ''
+    print(f'API check failed: HTTPError {exc.code} {exc.reason}: {detail}', file=sys.stderr)
+    sys.exit(1)
 except Exception as exc:
     # Do not expose server response bodies or local authentication data.
     # The exception message is script-authored (never server-controlled), so it
