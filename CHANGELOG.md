@@ -3,6 +3,11 @@
 All notable changes to the `pi-dev-agent` repository are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- **Radiance pilot scripts: evidence logs removed.** `rad_log` no longer redirects run output into per-run `logs/radiance/<timestamp>` evidence dirs or prints an `Evidence:` pointer. Scripts now emit plain log entries to stdout/stderr — captured by `radiance.service` into `/var/log/radiance.log` under systemd, printed to the terminal for manual runs. Per-run scratch artifacts (per-run config, handoff files, Pi smoke workspace) moved to `mktemp -d` dirs under `/tmp`. Download progress in `download-model.sh` goes to stderr.
+
 ## [2026-10-22] — Multi-Agent Release
 
 First consolidated release of the local `pi-dev-agent` stack, centered on the two-server multi-agent orchestrator/coder architecture.

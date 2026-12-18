@@ -5,8 +5,8 @@
 # Delegates to the pilot's serve-container.sh, which sources .env.radiance
 # (model, image, port), validates inputs, writes the per-run config, and runs
 # `docker run` in the foreground — so systemd tracks the container as the main
-# PID. serve-container.sh's rad_log puts the run's output in its own
-# logs/radiance/<timestamp> evidence dir, same as manual pilot runs.
+# PID. serve-container.sh's log entries flow to stdout/stderr and are captured
+# by the unit into /var/log/radiance.log, same as manual pilot runs.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

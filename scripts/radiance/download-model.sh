@@ -41,12 +41,12 @@ fi
 # an empty file and restart from byte 0, orphaning the bytes of previous runs.
 partial="./$RAD_MODEL.partial"
 trap 'rc=$?; [ -f "${partial:-}" ] && [ ! -s "${partial:-}" ] && rm -f -- "${partial:-}"; exit "$rc"' EXIT
-# curl's progress bar buffers while writing to a redirected file, so the log would stay
-# empty for the whole transfer. Stream the bytes to stdout instead and append progress to
-# the log from a monitor that watches the partial file's size every 30 s.
+# curl's progress bar buffers while writing to a redirected file. Stream progress from
+# a monitor that watches the partial file's size every 30 s and prints it to stderr
+# (systemd captures it into /var/log/radiance.log).
 rc=0
-# The evidence log is this run's file only; point RAD_TAIL_AT at a file to also mirror
-# progress there (e.g. a fixed path you tail -f from another shell).
+# Point RAD_TAIL_AT at a file to mirror progress there as well (e.g. a fixed path
+# you tail -f from another shell).
 RAD_TAIL_AT=${RAD_TAIL_AT:-}
 monitor_log() {
   local last="" size rate target
@@ -62,7 +62,7 @@ monitor_log() {
       target=$(printf 'progress: %.2f GiB downloaded\n' \
         "$(awk -v s="$size" 'BEGIN{print s/1073741824}')")
     fi
-    printf '%s\n' "$target" >> "$RAD_LOG"
+    printf '%s\n' "$target" >&2
     if [ -n "$RAD_TAIL_AT" ]; then printf '%s\n' "$target" >> "$RAD_TAIL_AT" || true; fi
     last=$size
   done

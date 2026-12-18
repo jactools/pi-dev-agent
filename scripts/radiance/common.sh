@@ -3,7 +3,6 @@
 set -euo pipefail
 umask 077
 RAD_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-RAD_LOG_DIR="$RAD_ROOT/logs/radiance"
 RAD_ENV_FILE="$RAD_ROOT/.env.radiance"
 if [ -f "$RAD_ENV_FILE" ]; then
   set -a
@@ -18,12 +17,10 @@ rad_die() {
   exit 1
 }
 rad_log() {
-  mkdir -p "$RAD_LOG_DIR"
-  RAD_RUN=$(mktemp -d "$RAD_LOG_DIR/$(date -u +%Y%m%dT%H%M%SZ)-$1.XXXXXX")
-  RAD_LOG="$RAD_RUN/$(basename "$RAD_RUN").log"
-  printf 'Evidence: %s\n' "${RAD_LOG#"$RAD_ROOT/"}"
-  exec >>"$RAD_LOG" 2>&1
-  trap 'rc=$?; printf "\nexit_status=%s\n" "$rc"; exit "$rc"' EXIT
+  # Scratch dir for this run's artifacts (config, handoff files, smoke workspace).
+  # Output is NOT redirected: plain log entries go to stdout/stderr, so systemd
+  # captures them into /var/log/radiance.log and manual runs print to the terminal.
+  RAD_RUN=$(mktemp -d "/tmp/radiance-$(date -u +%Y%m%dT%H%M%SZ)-$1.XXXXXX")
   trap 'exit 130' INT
   trap 'exit 143' TERM
 }
