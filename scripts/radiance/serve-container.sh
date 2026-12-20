@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# T02: serve the pinned Radiance container on loopback with a per-run config.
+# T02: serve the pinned Radiance container using the repo YAML template.
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 rad_log t02-serve-container
 : "${MODEL_DIR:?Set MODEL_DIR to the directory containing the .rad model}"
@@ -27,6 +27,10 @@ RAD_PLACEMENT=${RAD_PLACEMENT:-}
 if [ -n "$RAD_PLACEMENT" ]; then
   [[ "$RAD_PLACEMENT" =~ ^[A-Za-z0-9_-]+$ ]] || rad_die 'RAD_PLACEMENT must be a single word'
 fi
+# Config layout lives in the repo (radiance.yaml.tmpl); this script only fills
+# placeholders. Edit the template, not the printf below.
+template="$RAD_ROOT/scripts/radiance/radiance.yaml.tmpl"
+[ -f "$template" ] || rad_die 'Config template radiance.yaml.tmpl not found in repo'
 # Context cap. Default 32768 (the pilot config); override RAD_MAX_MODEL_LEN to
 # probe longer contexts (e.g. 180000) to exercise the SSD tier. The model reports
 # a 1,048,576-token ceiling at startup, so anything up to that is servable.
@@ -34,12 +38,18 @@ max_model_len=${RAD_MAX_MODEL_LEN:-32768}
 [[ "$max_model_len" =~ ^[1-9][0-9]{0,6}$ ]] && [ "$max_model_len" -le 1048576 ] \
   || rad_die 'RAD_MAX_MODEL_LEN must be an integer up to 1048576'
 config="$RAD_RUN/radiance.yaml"
-{
-  printf '%s\n' 'server:' '  host: "10.11.0.2"' "  port: $port" 'models:' '  qwen4-35b-a3b:' \
-    "    model: /models/$RAD_MODEL" '    tp: 1' "    max-model-len: $max_model_len" '    kv-cache-dtype: i8' \
-    "    ngram-placement: $placement" '    max-num-seqs: 1'
-  if [ -n "$RAD_PLACEMENT" ]; then printf 'placement: %s\n' "$RAD_PLACEMENT"; fi
-} > "$config"
+sed -e "s|__PORT__|$port|" \
+    -e "s|__MODEL__|$RAD_MODEL|" \
+    -e "s|__MAX_MODEL_LEN__|$max_model_len|" \
+    -e "s|__NGRAM_PLACEMENT__|$placement|" \
+    "$template" > "$config"
+if [ -n "$RAD_PLACEMENT" ]; then
+  # Uncomment the optional top-level placement key with the operator's value.
+  sed -i "s|^# placement: __OPTIONAL_PLACEMENT__|placement: $RAD_PLACEMENT|" "$config"
+else
+  # Drop the commented placeholder line; keep the rendered config minimal.
+  sed -i '/^# placement: __OPTIONAL_PLACEMENT__$/d' "$config"
+fi
 cat "$config"
 printf 'image: %s\nport: %s\nmax-model-len: %s\nngram-placement: %s\nplacement: %s\n' \
   "$RAD_IMAGE_REF" "$port" "$max_model_len" "$placement" "${RAD_PLACEMENT:-<image default>}"

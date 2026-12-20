@@ -1,0 +1,25 @@
+# Radiance pilot config template — the single source of truth for the YAML
+# structure. serve-container.sh fills its double-underscore placeholder tokens
+# at run start and writes the result to its per-run scratch dir; it never
+# generates this layout on its own. Edit the layout here, not in the script.
+#
+# Tokens (do NOT mention them literally in this header — sed would fill them):
+#   PORT token            <- RAD_PORT (default 8000), validated by serve-container.sh
+#   MODEL token           <- RAD_MODEL from common.sh (pinned model filename)
+#   MAX_MODEL_LEN token   <- RAD_MAX_MODEL_LEN (default 32768), context cap
+#   NGRAM_PLACEMENT token <- disk | ram (first CLI arg of serve-container.sh)
+server:
+  host: "10.11.0.2"
+  port: __PORT__
+models:
+  qwen4-35b-a3b:
+    model: /models/__MODEL__
+    tp: 1
+    max-model-len: __MAX_MODEL_LEN__
+    kv-cache-dtype: i8
+    ngram-placement: __NGRAM_PLACEMENT__
+    max-num-seqs: 1
+# Optional top-level placement key (e.g. expert_tiered). Left commented unless
+# the operator supplies RAD_PLACEMENT; the required value must be confirmed
+# against the pinned image's own default config, never guessed.
+# placement: __OPTIONAL_PLACEMENT__
