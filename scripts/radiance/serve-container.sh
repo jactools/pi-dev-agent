@@ -35,7 +35,7 @@ max_model_len=${RAD_MAX_MODEL_LEN:-32768}
   || rad_die 'RAD_MAX_MODEL_LEN must be an integer up to 1048576'
 config="$RAD_RUN/radiance.yaml"
 {
-  printf '%s\n' 'server:' '  host: "127.0.0.1"' "  port: $port" 'models:' '  qwen4-35b-a3b:' \
+  printf '%s\n' 'server:' '  host: "10.11.0.2"' "  port: $port" 'models:' '  qwen4-35b-a3b:' \
     "    model: /models/$RAD_MODEL" '    tp: 1' "    max-model-len: $max_model_len" '    kv-cache-dtype: i8' \
     "    ngram-placement: $placement" '    max-num-seqs: 1'
   if [ -n "$RAD_PLACEMENT" ]; then printf 'placement: %s\n' "$RAD_PLACEMENT"; fi
