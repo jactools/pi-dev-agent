@@ -29,4 +29,5 @@ rad_endpoint() {
   case "$RADIANCE_BASE_URL" in https://*/v1|http://127.0.0.1:*/v1) ;; *) rad_die 'Use HTTPS or the local loopback HTTP endpoint' ;; esac
   case "$RADIANCE_BASE_URL" in *[@\?\#]*) rad_die 'Do not put credentials or query parameters in the endpoint URL' ;; esac
 }
+RAD_MODEL=qwen4-35b-a3b-iq4r-v4-df2-1215.rad
 
