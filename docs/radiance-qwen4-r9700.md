@@ -27,9 +27,9 @@ The documented container workflow is scripted:
 
 1. `scripts/radiance/install-container.sh` — verifies Docker access and pulls the pinned image (`RAD_IMAGE_REF`, a digest, never a floating tag).
 2. `scripts/radiance/download-model.sh` — downloads the pinned `.rad` from the reviewed Hugging Face commit into `MODEL_DIR` with resume, then verifies its SHA-256 (host `curl`; no Docker needed).
-3. `scripts/radiance/serve-container.sh disk` — serves the pinned container on loopback with a per-run YAML config (`MODEL_DIR` mounted read-only at `/models`, `/dev/kfd` + `/dev/dri`, render/video groups, `--init`, `--ulimit memlock=-1`). Stop the llama.cpp server first; the server binds `127.0.0.1` only.
+3. `scripts/radiance/serve-container.sh` — serves the pinned container with `radiance.yaml` from the repo root. Copy `scripts/radiance/radiance.yaml.example` there first and fill in host, port, model and context (`MODEL_DIR` mounted read-only at `/models`, `/dev/kfd` + `/dev/dri`, render/video groups, `--init`, `--ulimit memlock=-1`). Stop the llama.cpp server first; keep the bind address at `127.0.0.1` unless another machine must reach the server.
 
-Radiance reads its configuration from a YAML file; it does not accept the old `--model` command line. The generated config sets `tp: 1`, `max-model-len: 32768`, `kv-cache-dtype: i8`, `ngram-placement` and `max-num-seqs: 1`. The native `serve.sh` remains an alternative for a source-built binary.
+Radiance reads its configuration from a YAML file; it does not accept the old `--model` command line. The config is no longer generated per run: `scripts/radiance/radiance.yaml.example` is the tracked template — copy it to the gitignored `radiance.yaml` in the repo root and fill in host, port, model path, context cap and ngram placement (`tp: 1`, `kv-cache-dtype: i8`, `max-num-seqs: 1` stay as-is unless a trial needs otherwise). The native `serve.sh` remains an alternative for a source-built binary.
 
 
 Pin the exact Hugging Face commit and verify the published artifact checksum before serving. Do not substitute `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL`; that GGUF belongs to the llama.cpp baseline and is not a Radiance container.

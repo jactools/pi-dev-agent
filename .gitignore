@@ -13,6 +13,8 @@ docker/pi-dev-agent/repo-deps/
 .env.*.local
 .env.*.corporate
 .env.radiance
+# Operator-filled Radiance server config (template: scripts/radiance/radiance.yaml.example)
+radiance.yaml
 .env.dev
 .env.test
 .env.prod

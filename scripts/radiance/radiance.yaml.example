@@ -1,0 +1,20 @@
+# Radiance server config. Copy to radiance.yaml (repo root, gitignored) and fill in.
+# serve-container.sh reads this file and bind-mounts it into the container.
+server:
+  # Bind address Radiance listens on. Use 127.0.0.1 for loopback-only, or the
+  # host's VPN/LAN address (e.g. 10.11.0.2) to serve other machines.
+  host: "127.0.0.1"
+  port: 8000
+models:
+  qwen4-35b-a3b:
+    # Model filename inside the container (/models is MODEL_DIR, mounted read-only).
+    model: /models/qwen4-35b-a3b-iq4r-v4-df2-1215.rad
+    tp: 1
+    max-model-len: 32768
+    kv-cache-dtype: i8
+    # disk | ram — how the ngram cache is placed.
+    ngram-placement: disk
+    max-num-seqs: 1
+# Optional top-level placement key (e.g. expert_tiered). Uncomment only with a
+# value confirmed against the pinned image's own default config.
+# placement: expert_tiered
