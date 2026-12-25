@@ -12,9 +12,9 @@ docker/pi-dev-agent/repo-deps/
 # Local runtime env files (keep the .example templates tracked)
 .env.*.local
 .env.*.corporate
-.env.radiance
-# Operator-filled Radiance server config (template: scripts/radiance/radiance.yaml.example)
-radiance.yaml
+# Radiance serving config moved to home-infra 2026-12-25 (.env.radiance and
+# radiance.yaml rules went with it). pi-dev-agent is now only a CLIENT of the
+# LLM server: it reaches it over the tunnel sidecars and pi/agent/models.json.
 .env.dev
 .env.test
 .env.prod
