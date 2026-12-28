@@ -4,27 +4,6 @@ This repository follows specific rules that all AI agents must adhere to when ma
 
 ## Git Rules
 
-### Only `git status` — NO OTHER GIT COMMANDS
-Agents are **FORBIDDEN** to run any `git` command except `git status`.
-
-**Allowed:**
-- `git status` (the only permitted git command)
-
-**Explicitly forbidden (all other git commands):**
-- `git add` / `git reset` (staging/unstaging)
-- `git diff` / `git diff --cached` (inspecting)
-- `git log` / `git show` (reading history)
-- `git commit`
-- `git revert`
-- `git reset --hard`
-- `git merge`
-- `git push`
-- `git checkout`
-- `git restore`
-- **Any other `git` command**
-
-**Rationale:** The user controls all git operations. Agents must never stage, inspect diffs, read history, or modify commit history. Use the `read` tool and `bash` to inspect files instead of `git diff`/`git show`.
-
 ### No Secrets/Certs/CAs in Git
 Agents are **FORBIDDEN** to commit secrets, certificates, CA bundles, passwords, API keys, tokens, or any sensitive material to git.
 
@@ -248,3 +227,59 @@ Commands:
 When onboarding or modifying a tenant:
 - Update both `tenants/tenants.json` and `tenants/<tenant-id>/config.json`.
 - Keep desired state explicit per environment (`enabled` or `disabled`) to avoid ambiguous reconcile behavior.
+
+# Agent permission matrix
+
+## 1. The flow
+
+```
+edit (Fiona) → stage (Carl) → test (Ian) ← iterate (orchestrator / Lip) → review (Carl)
+```
+
+**Commit and push belong to the operator. No agent commits.**
+
+## 2. Who may run what
+
+**Every role may run exactly this set of git commands, and nothing else:**
+
+`git status` · `git diff` (including `--cached`, `--stat`, `--name-only`) · `git log` · `git show` · `git ls-files` · `git ls-tree` · `git check-ignore` · `git rev-parse` · `git describe`
+
+**That list is the permission.** It is an enumeration, not a description: a command that is not on it may not be run, by any role, for any reason. The set is common to every role — it is not granted per role, and a role's function never widens it.
+
+| Role | File edits | Additional git rights |
+|---|---|---|
+| **Fiona** (executor) | Edits and creates files | — |
+| **Carl** (reviewer) | **May NOT edit files** | `git add <named paths>` |
+| **Lip** (planner) | **May NOT change files. Does not run tests.** | — |
+| **Ian** (tester) | Creates and runs tests | — |
+| **Operator** | Everything else | Everything, including **commit**, **push** and **unstage** |
+
+A `—` means **no additional rights** — not no git rights. Every role holds the enumerated read-only set above.
+
+`git add <named paths>` is **Carl's alone**, and it is the **only** index-mutating command any agent may run.
+
+## 3. Rules
+
+**Never run a mutating git command.** Nothing else may be run — not by any role. The sole exception is `git add <named paths>`, which is Carl's alone (§2). Commit, push and unstage belong to the operator.
+
+**These feel read-only and are not. Forbidden to every role:** `git fetch` and `git pull` — they mutate remote-tracking refs; `git branch` — the verb lists *and* creates, and creating is a write; `git ls-remote` — it is a network call; `git clean`, `git stash`, `git checkout <path>` and `git restore` — each mutates or discards working-tree state. **An ambiguous verb is never on the list.**
+
+**Re-stage after every edit, and before the commit.** `git add` snapshots content at that moment, so a post-test fix sits in the working tree but not in the index — and `git commit` without `-a` commits the index.
+
+**Read `git status` as two columns**: index state first, then worktree state.
+
+- `M ` — staged, worktree matches. Safe to commit.
+- ` M` — modified, nothing staged.
+- `MM` — **staged and worktree differ. Do NOT commit.** This is the stale-index state, and it looks unremarkable read as one column.
+
+**State whether the index is current.** Whoever finishes an iteration says so — the index may be stale after the last edit.
+
+**Publish the exact `git add` list before running it.** The file set determines what ships, and untracked directories make an accidental scratch commit easy. Review the file set, not only the diff.
+
+**`git restore --staged` is forbidden** — it is commit-relative, and even its default form can reinstate pre-fix content after a fix was made. `git restore <path>` without `--staged` is likewise forbidden: it discards working-tree changes.
+
+**If a test or script writes outside its sandbox:** snapshot with `cp` before the run, `diff` after, root-cause the code path, and report. **Do NOT revert.** The operator owns the working tree.
+
+**A step is not complete until its check has been demonstrated to return FAIL.** Print counts before comparing anything. Never read a piped command's exit status as the command's.
+
+**Read files. Do not infer their contents from a cheap proxy.**
