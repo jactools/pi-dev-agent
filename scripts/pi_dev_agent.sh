@@ -7,7 +7,7 @@ ENV_NAME=""
 ENV_MODE=""
 ENV_FILE=""
 COMPOSE_FILE="$REPO_ROOT/docker-compose/pi-dev-agent.yml"
-BUILD_SCRIPT="$REPO_ROOT/scripts/build_pi_dev_images.sh"
+BUILD_SCRIPT="$REPO_ROOT/scripts/build_dev_images.sh"
 SERVICE_NAME="pi-dev-agent"
 PROXY_SERVICE_NAME="pi-dev-agent-proxy"
 SHELL_USER="app_user"
@@ -533,7 +533,7 @@ ENV_FILE="$REPO_ROOT/.env.$ENV_NAME.$ENV_MODE"
 
 trap cleanup EXIT
 
-# Only build forwards extra arguments (to scripts/build_pi_dev_images.sh);
+# Only build forwards extra arguments (to scripts/build_dev_images.sh);
 # docstore takes exactly one action argument.
 case "$COMMAND" in
   build) ;;

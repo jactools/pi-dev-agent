@@ -7,7 +7,7 @@ Standalone repository for the local `pi-dev-agent` compose stack, images, helper
 - `docker-compose/pi-dev-agent.yml` — runtime stack for the agent and proxy sidecar
 - `docker/pi-dev-base/` — shared base image
 - `docker/pi-dev-agent/` — agent image and proxy config
-- `scripts/build_pi_dev_images.sh` — local image build helper
+- `scripts/build_dev_images.sh` — local image build helper
 - `scripts/bruno.sh` — pinned Bruno CLI wrapper (`@usebruno/cli@4.3.0`)
 - `scripts/pi_dev_agent.sh` — build/start/restart/shell/log helper
 - `scripts/restricted_ssh.go` — host-side forced-command wrapper for limited `pidev` SSH access

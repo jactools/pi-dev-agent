@@ -85,7 +85,7 @@ cat > .env.dev <<'EOF'
 MOODY_NODE_VERSION=22
 MOODY_JAVA_VERSION=25
 EOF
-./scripts/build_pi_dev_images.sh --local --env dev
+./scripts/build_dev_images.sh --local --env dev
 
 # Or specify build args directly
 docker build \
@@ -118,7 +118,7 @@ as required, using its actual host (and port if applicable):
 
 ```bash
 docker login <corporate-registry-host>
-./scripts/build_pi_dev_images.sh --corporate --env prod
+./scripts/build_dev_images.sh --corporate --env prod
 ```
 
 These script examples build both base and agent images by default. Corporate mode

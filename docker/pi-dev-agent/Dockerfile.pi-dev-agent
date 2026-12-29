@@ -171,7 +171,7 @@ RUN --mount=type=secret,id=npmrc,required=false \
 # Per the dq-made-easy-ui AGENTS.md rule ("never copy node_modules across platforms —
 # regenerate on the target platform with npm ci"), we do exactly that HERE: the build
 # script stages only package.json + package-lock.json from the host checkout into
-# docker/pi-dev-agent/repo-deps/ (gitignored; see scripts/build_pi_dev_images.sh), and
+# docker/pi-dev-agent/repo-deps/ (gitignored; see scripts/build_dev_images.sh), and
 # `npm ci` installs everything for THIS image's architecture, reproducibly from the
 # lockfile. The entrypoint then merges whatever is missing into the mounted repo's tree
 # at startup — additively only, never deleting or overwriting host files.

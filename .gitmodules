@@ -2,3 +2,6 @@
 	path = vendor/moody-ai
 	url = https://github.com/pieterd288/moody-ai.git
 	branch = feature/jactools
+[submodule "canonical"]
+	path = canonical
+	url = https://github.com/jactools/canonical-components.git

@@ -61,7 +61,7 @@ MOODY_JAVA_VERSION=25
 **Local Development:**
 ```bash
 export $(cat .env.pi-dev.local | grep -v '^#' | xargs)
-./scripts/build_pi_dev_images.sh --image all
+./scripts/build_dev_images.sh --image all
 ```
 
 **Corporate Environment:**
@@ -70,7 +70,7 @@ export $(cat .env.pi-dev.local | grep -v '^#' | xargs)
 export NPM_PROXY_URL=https://npm.corporate.com
 export PYPI_INDEX_URL=https://pypi.corporate.com/simple/
 export $(cat .env.pi-dev.corporate | grep -v '^#' | xargs)
-./scripts/build_pi_dev_images.sh --image all
+./scripts/build_dev_images.sh --image all
 ```
 
 ### Known Considerations

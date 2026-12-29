@@ -37,7 +37,7 @@ The runtime merge is additive and idempotent: the first start copied exactly 5 p
 
 ## Changes (all in the pi-dev-agent repo)
 
-### `scripts/build_pi_dev_images.sh`
+### `scripts/build_dev_images.sh`
 
 New `stage_repo_dep_manifests()` step, run before the agent image build: copies only
 `package.json` + `package-lock.json` from `$GITREPOS_HOST_PATH/dq-made-easy-ui` into

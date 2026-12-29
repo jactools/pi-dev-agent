@@ -16,7 +16,7 @@ ENV_NAME=""
 
 usage() {
   cat <<'USAGE'
-Usage: scripts/build_pi_dev_images.sh [--local|--corporate] --env dev|test|prod
+Usage: scripts/build_dev_images.sh [--local|--corporate] --env dev|test|prod
 
 REQUIRED (exactly one): --local or --corporate
 REQUIRED:               --env dev, --env test, or --env prod
@@ -39,8 +39,8 @@ Required Environment Variables (in .env.<NAME>):
                            proxy/npmrc is preferred when present
 
 Examples:
-  ./scripts/build_pi_dev_images.sh --local --env dev
-  ./scripts/build_pi_dev_images.sh --corporate --env prod
+  ./scripts/build_dev_images.sh --local --env dev
+  ./scripts/build_dev_images.sh --corporate --env prod
 USAGE
 }
 

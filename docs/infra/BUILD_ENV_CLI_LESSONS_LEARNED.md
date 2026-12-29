@@ -18,7 +18,7 @@ The wrapper was a dead end for its own subcommand — there was no way to pass t
 
 ### Phase 2 — Fixing forwarding (and finding a latent bug)
 
-While adding argument forwarding, testing revealed `build_pi_dev_images.sh` had never
+While adding argument forwarding, testing revealed `build_dev_images.sh` had never
 supported value options: `--image base`, `--tag X`, and `--agent-version Y` all failed
 with "Unknown option: <value>" because the parse loop consumed only the flag and let the
 bare value hit the catch-all. A second parse loop that was supposed to handle values

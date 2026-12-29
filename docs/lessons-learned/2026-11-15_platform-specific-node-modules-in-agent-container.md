@@ -2,7 +2,7 @@
 
 **Date**: 2026-11-15  
 **Topic**: vite/vitest failing inside the linux/arm64 pi-dev-agent container because a bind-mounted repo's `node_modules` was installed on macOS; and how to fix it without breaking host development  
-**Related**: `docker/pi-dev-agent/Dockerfile.pi-dev-agent`, `docker/pi-dev-agent/entrypoint.sh`, `scripts/build_pi_dev_images.sh`, `dq-made-easy-ui/scripts/check-native-deps.mjs`
+**Related**: `docker/pi-dev-agent/Dockerfile.pi-dev-agent`, `docker/pi-dev-agent/entrypoint.sh`, `scripts/build_dev_images.sh`, `dq-made-easy-ui/scripts/check-native-deps.mjs`
 
 ## What Happened (Symptom)
 

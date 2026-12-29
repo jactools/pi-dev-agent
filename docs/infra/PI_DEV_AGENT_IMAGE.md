@@ -41,9 +41,9 @@ Two images are defined:
 Use the build helper directly with exactly one source mode and an explicit env name:
 
 ```bash
-scripts/build_pi_dev_images.sh --local --env dev
+scripts/build_dev_images.sh --local --env dev
 # or:
-scripts/build_pi_dev_images.sh --corporate --env prod
+scripts/build_dev_images.sh --corporate --env prod
 ```
 
 Both commands build both images. The helper loads `.env.<env>.<mode>` (for
@@ -179,7 +179,7 @@ fast). Per the dq-made-easy-ui AGENTS.md rule — never copy `node_modules`
 across platforms; regenerate it on the target platform with `npm ci` — the
 image implements exactly that:
 
-- **Build time.** `scripts/build_pi_dev_images.sh` stages only
+- **Build time.** `scripts/build_dev_images.sh` stages only
   `package.json` + `package-lock.json` from the host checkout
   (`$GITREPOS_HOST_PATH/dq-made-easy-ui`) into
   `docker/pi-dev-agent/repo-deps/<repo>/` (gitignored; never committed), and
@@ -198,7 +198,7 @@ image implements exactly that:
   that repo with a warning — rebuild the image (or run `npm ci` inside the
   container when registry access is available) after dependency changes.
 - **Extending.** Bake another repo by adding its manifests to the staging step
-  in `scripts/build_pi_dev_images.sh` and a matching COPY + `npm ci` pair in
+  in `scripts/build_dev_images.sh` and a matching COPY + `npm ci` pair in
   `Dockerfile.pi-dev-agent`; the entrypoint picks up every bundle under
   `/usr/local/pi-dev/repo-deps/` automatically.
 
@@ -279,7 +279,7 @@ Start the agent container with Docker Compose:
 ```bash
 cp .env.dev.example .env.dev.local
 # edit .env.dev.local
-scripts/build_pi_dev_images.sh --local --env dev   # once, or after changing the Dockerfiles
+scripts/build_dev_images.sh --local --env dev   # once, or after changing the Dockerfiles
 # (equivalently: scripts/pi_dev_agent.sh build --local --env dev)
 scripts/pi_dev_agent.sh start --local --env dev    # does NOT build; uses the existing images
 ```
@@ -288,7 +288,7 @@ For an existing, edited corporate prod env file, select the same mode explicitly
 at runtime:
 
 ```bash
-scripts/build_pi_dev_images.sh --corporate --env prod
+scripts/build_dev_images.sh --corporate --env prod
 # (equivalently: scripts/pi_dev_agent.sh build --corporate --env prod)
 scripts/pi_dev_agent.sh start --corporate --env prod
 scripts/pi_dev_agent.sh shell --corporate --env prod
@@ -460,7 +460,7 @@ The agent image bakes in the WeKan backlog skill so `pi` discovers it from any w
 - **Config**: a copy of the repo's `.wekan-backlog-config.json` is written to `/home/app_user/.config/wekan-backlog/config.json` at build time, with `ca_cert` rewritten to the absolute in-container path `/workspace/gitrepos/platform-foundation/certs/dev/platform-dev-rootCA.pem`. This requires `platform-foundation` on the allowlist (it warns and TLS fails if it is not mounted). A per-repo `.wekan-backlog-config.json` or `$WEKAN_CONFIG_PATH` still takes precedence over this file.
 - **Credentials**: never baked in. Run `wekan.sh` with CWD `/workspace/gitrepos/docker-wekan` (must be allowlisted) so it auto-loads `WEKAN_TOKEN` from that repo's `.env.dev.local`, or export `WEKAN_TOKEN` / `WEKAN_USERNAME`+`WEKAN_PASSWORD`. The native `wekan` extension (moody bundle, below) does not load env files — set `WEKAN_TOKEN` (or `WEKAN_USERNAME`/`WEKAN_PASSWORD`) in this repo's `.env.dev.local`; compose passes them into the container.
 
-To update the skill or the board config, edit the files in this repo and rebuild the agent image (`scripts/build_pi_dev_images.sh --local --env dev`).
+To update the skill or the board config, edit the files in this repo and rebuild the agent image (`scripts/build_dev_images.sh --local --env dev`).
 
 ## Moody-AI bundle
 
@@ -526,7 +526,7 @@ or exposed as container environment.
 in this repo run `cd vendor/moody-ai && git fetch --depth 1 origin <sha> && git checkout <sha>`
 (or re-pin to a branch tip), commit the new submodule pointer here, and rebuild the agent
 image. A plain `git clone` of this repo leaves the submodule empty —
-`scripts/build_pi_dev_images.sh` fails fast with a hint; run
+`scripts/build_dev_images.sh` fails fast with a hint; run
 `git submodule update --init vendor/moody-ai` first.
 
 ## HTTP Proxy Filtering

@@ -7,7 +7,7 @@ The build script takes exactly one source mode plus an explicit env name. No man
 ### Local Development (dev)
 
 ```bash
-./scripts/build_pi_dev_images.sh --local --env dev
+./scripts/build_dev_images.sh --local --env dev
 ```
 
 Automatically:
@@ -18,7 +18,7 @@ Automatically:
 ### Corporate Deployment (test/prod)
 
 ```bash
-./scripts/build_pi_dev_images.sh --corporate --env prod
+./scripts/build_dev_images.sh --corporate --env prod
 ```
 
 Automatically:
@@ -52,8 +52,8 @@ SSL_CERT_PATH=/etc/ssl/certs/ca-certificates.crt  # Optional, has default
 ```bash
 # Build both images (the only build shape; image names, PI_DEV_IMAGE_TAG, and
 # PI_CODING_AGENT_VERSION come from the selected env file)
-./scripts/build_pi_dev_images.sh --local --env dev
-./scripts/build_pi_dev_images.sh --corporate --env prod
+./scripts/build_dev_images.sh --local --env dev
+./scripts/build_dev_images.sh --corporate --env prod
 ```
 
 ## Error Handling
@@ -70,10 +70,10 @@ SSL_CERT_PATH=/etc/ssl/certs/ca-certificates.crt  # Optional, has default
 cd /Users/jacbeekers/gitrepos/pi-dev-agent
 
 # Local development build
-./scripts/build_pi_dev_images.sh --local --env dev
+./scripts/build_dev_images.sh --local --env dev
 
 # Corporate deployment (with proxy)
-./scripts/build_pi_dev_images.sh --corporate --env prod
+./scripts/build_dev_images.sh --corporate --env prod
 ```
 
 ## Key Benefits

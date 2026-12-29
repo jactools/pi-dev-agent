@@ -88,7 +88,7 @@ FROM debian:trixie-slim AS base
 - No changes needed — the compose file references `${PI_DEV_BASE_IMAGE_NAME}` which defaults to `platform-pi-dev-base`. After rebuilding, it'll use the new merged base.
 
 ### Step 4: Update build script
-**File**: `scripts/build_pi_dev_images.sh`
+**File**: `scripts/build_dev_images.sh`
 
 - No changes needed — already builds both images in sequence with proper args.
 
@@ -127,7 +127,7 @@ If pi-dev-agent no longer needs its own separate base, consider whether the `doc
 2. ✅ Update `Dockerfile.pi-dev-agent` (stages settings.json template)
 3. ✅ Update `entrypoint.sh` (seeds settings.json on first run)
 4. ✅ Set `tuiMode: "regular"` in both projects
-5. ⏳ Rebuild both images: `scripts/build_pi_dev_images.sh --image all`
+5. ⏳ Rebuild both images: `scripts/build_dev_images.sh --image all`
 6. ⏳ Test the container: `scripts/pi_dev_agent.sh start`
 7. ⏳ Verify all features work (multi-agent, SSH, egress, playwright, etc.)
 8. ⏳ Update `.env.pi-dev.local.example` if any new build args are needed

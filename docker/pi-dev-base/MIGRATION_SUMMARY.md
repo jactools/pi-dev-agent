@@ -26,7 +26,7 @@ SSL_CERT_PATH=/etc/ssl/certs/ca-certificates.crt
 Template with placeholder values for proxy configuration.
 
 ### 3. Build Scripts Updated
-- `scripts/build_pi_dev_images.sh`: Validates required env vars before building
+- `scripts/build_dev_images.sh`: Validates required env vars before building
 - `scripts/test_base_image.sh`: Comprehensive container verification tests
 
 ## Verification Results
@@ -69,11 +69,11 @@ Update `Dockerfile.pi-dev-agent` to use the new base image and verify all agent-
 ```bash
 # Build base image only
 export $(cat .env.pi-dev.local | grep -v '^#' | xargs)
-./scripts/build_pi_dev_images.sh --image base
+./scripts/build_dev_images.sh --image base
 
 # Build agent image only  
-./scripts/build_pi_dev_images.sh --image agent
+./scripts/build_dev_images.sh --image agent
 
 # Build both images
-./scripts/build_pi_dev_images.sh --image all
+./scripts/build_dev_images.sh --image all
 ```
