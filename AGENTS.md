@@ -10,8 +10,10 @@ do it.
 
 **Index:** document-store collection `gitrepos-workspace`, topic
 **`20270101-08-guideline-index`** — the only place a guideline number is mapped to a title. A control
-that enforces a rule cites the number it validates (`# enforces G-007`); the control map is
-`20270101-09-controls-index`.
+that enforces a rule cites the guideline number it validates, with the section where the guideline owns
+more than one rule (`# enforces <number> §<section>`); the control map is
+`20270101-09-controls-index`. **No guideline number is written here on purpose** — the index is the only
+place the mapping lives, and a number in this paragraph would be one more copy to renumber.
 
 Do not restate a guideline here. Where this file and a guideline disagree, **the guideline is the record
 and this file is stale.**
