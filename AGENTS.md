@@ -2,6 +2,20 @@
 
 This repository follows specific rules that all AI agents must adhere to when making changes.
 
+## Workspace guidelines — they bind, and they are not in this file
+
+Cross-cutting rules for this workspace are maintained as **numbered guidelines** in the document store,
+not in this `AGENTS.md`. **They bind this repository.** Read the ones that apply to the work before you
+do it.
+
+**Index:** document-store collection `gitrepos-workspace`, topic
+**`20270101-08-guideline-index`** — the only place a guideline number is mapped to a title. A control
+that enforces a rule cites the number it validates (`# enforces G-007`); the control map is
+`20270101-09-controls-index`.
+
+Do not restate a guideline here. Where this file and a guideline disagree, **the guideline is the record
+and this file is stale.**
+
 ## Git Rules
 
 ### No Secrets/Certs/CAs in Git
@@ -70,27 +84,6 @@ The selected env file is the single source of truth for build/deploy inputs. Scr
 - `node_modules/` is **platform-specific** (native optional deps such as `@esbuild/*` and `@rollup/rollup-*`) and must never be copied, synced, or baked between machines or into images/volumes. Always regenerate it on the target platform with `npm ci` so it stays reproducible from `package-lock.json`.
 - A mismatched `node_modules` fails deep inside vite/vitest with cryptic "installed for another platform" errors. The guardrail in `scripts/check-native-deps.mjs` (wired into `pretest`, `predev`, and `prebuild`) detects this and fails fast — if it fires, run `rm -rf node_modules && npm ci` on the target machine.
 - Do not commit or sync OS junk such as `.DS_Store`; these are gitignored.
-
-### Shell Scripts — Bash 3.2 / POSIX Compatibility
-Shell scripts must run on macOS's default `/bin/bash` (Bash 3.2) as well as Linux bash. Avoid features introduced in Bash 4.0+:
-
-- `${var^^}` / `${var,,}` case conversion (use `tr '[:lower:]' '[:upper:]'`)
-- associative arrays (`declare -A`)
-- `readarray` / `mapfile`
-- the `|&` redirection
-- `**` globbing (globstar)
-- `wait -n`, `coproc`
-
-Bash 3.2 pitfalls that break at runtime (not caught by `bash -n`):
-
-- Under `set -u`, expanding an empty array as `"${arr[@]}"` is a fatal "unbound variable" error on bash < 4.4 — always guard: `${arr[@]+"${arr[@]}"}`
-- The guarded form must NOT be used in assignments: `local -a x=${arr[@]+"${arr[@]}"}` collapses to `local -a x=` when empty, which bash treats as an array with ONE empty element (the caller then receives a spurious `""` argument). Build the array explicitly instead:
-  ```bash
-  local -a x=()
-  if [ "${#arr[@]}" -gt 0 ]; then x+=("${arr[@]}"); fi
-  ```
-
-Prefer POSIX-compatible syntax where it is equally clear. Since Linux may not be available for testing, validate with `bash -n` and ShellCheck (`--shell=bash --external-sources`), and always test scripts on macOS before merging.
 
 ### Environment Files
 - `.env.dev.example` — committed template (no secrets)
